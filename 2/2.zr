@@ -29,7 +29,6 @@ fn main() {
 
     var total_dist = 0;
     var current_color: u8 = 'r';
-    var contador = 0;
 
     /*for i in text {
         total_dist += getDistance(i, current_color, &pattern);
@@ -39,18 +38,22 @@ fn main() {
 
     var redo = text;
 
-    for i in 0..redo.len() - 1 {
-        var d1 = getDistance(*redo.get(i + 1).unwrap(), *redo.get(i).unwrap(), &pattern);
-        var d2 = getDistance(*redo.get(i).unwrap(), *redo.get(i + 1).unwrap(), &pattern);
+    var i_u: usize = 0;
+    var j_u: usize = i_u + 1;
 
-        //println("BS -> I: {}, I1: {}", *redo.get(i).unwrap(), *redo.get(i + 1).unwrap());
-        //println("D1: {}, D2: {}", d1, d2);
+    while i_u < redo.len() {
+        while j_u < redo.len() {
+            if *pattern.get(&(*redo.get(i_u).unwrap())).unwrap()
+                < *pattern.get(&(*redo.get(j_u).unwrap())).unwrap()
+            {
+                redo.swap(i_u, j_u);
+            }
 
-        if d1 < d2 {
-            redo.swap(i, i + 1);
+            j_u += 1;
         }
 
-        //println("AS -> I: {}, I1: {}", *redo.get(i).unwrap(), *redo.get(i + 1).unwrap());
+        i_u += 1;
+        j_u = i_u + 1;
     }
 
     for i in redo {
