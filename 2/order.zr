@@ -1,0 +1,17 @@
+fn main() {
+    var a = Vec[0, 4, 1, 8, 7, 2, 3];
+
+    for i in 0..a.len() {
+        for j in i..a.len() {
+            if *a.get(j).unwrap() > *a.get(i).unwrap() {
+                a.swap(i, j);
+                println("{}", a.get(i));
+                println("{}", a.get(j));
+            }
+        }
+    }
+
+    for i in a {
+        print("{} ", i);
+    }
+}

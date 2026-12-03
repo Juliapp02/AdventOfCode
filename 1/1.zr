@@ -1,0 +1,74 @@
+import std.fs;
+import std.collections.hashmap::{HashMap};
+
+fn main() {
+    const text = fs::read_file("input.txt").unwrap();
+    var map = HashMap.new();
+    var top1 = (0, 0);
+    var top2 = (0, 0);
+    var top3 = (0, 0);
+
+    for line in text.lines() {
+        *map.get_or_insert(line.parse().unwrap(), 0) += 1;
+    }
+
+    //PART 01
+    for i in map {
+        if i.1 > top1.1 {
+            top1.0 = i.0;
+            top1.1 = i.1;
+        }
+    }
+
+    for i in map {
+        if i.1 > top2.1 && i.1 <= top1.1 && i.0 != top1.0 {
+            top2.0 = i.0;
+            top2.1 = i.1;
+        }
+    }
+
+    for i in map {
+        if i.1 > top3.1 && i.1 <= top2.1 && i.0 != top2.0 {
+            top3.0 = i.0;
+            top3.1 = i.1;
+        }
+    }
+
+    //PART 2
+    var bottom1 = (top3.0, top3.1);
+    var bottom2 = (top3.0, top3.1);
+    var bottom3 = (top3.0, top3.1);
+
+    for i in map {
+        if i.1 < bottom1.1 {
+            bottom1.0 = i.0;
+            bottom1.1 = i.1;
+        }
+    }
+
+    println("Bottom 1 key: {} , Bottom 1 value: {}", bottom1.0, bottom1.1);
+
+    for i in map {
+        if i.1 < bottom2.1 && i.1 >= bottom1.1 && i.0 != bottom1.0 {
+            bottom2.0 = i.0;
+            bottom2.1 = i.1;
+        }
+    }
+
+    println("Bottom 2 key: {} , Bottom 2 value: {}", bottom2.0, bottom2.1);
+
+    for i in map {
+        if i.1 < bottom3.1 && i.1 >= bottom2.1 && i.0 != bottom2.0 && i.0 != bottom1.0 {
+            bottom3.0 = i.0;
+            bottom3.1 = i.1;
+        }
+    }
+
+    println("Bottom 3 key: {} , Bottom 3 value: {}", bottom3.0, bottom3.1);
+
+    const solution_top = top1.0 * top2.0 * top3.0;
+    const solution_bottom = bottom1.0 * bottom2.0 * bottom3.0;
+
+    println("{}", solution_top);
+    print("{}", solution_bottom);
+}

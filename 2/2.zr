@@ -1,0 +1,63 @@
+import std.fs;
+import std.collections.hashmap::{HashMap};
+
+fn getDistance(new: u8, current: u8, p: &HashMap<u8, i32>) i32 {
+    var dist = 0;
+
+    if *p.get(&new).unwrap() < *p.get(&current).unwrap() {
+        dist = (6 - *p.get(&current).unwrap()) + *p.get(&new).unwrap();
+    } else if new == current {
+        dist = 6;
+    } else {
+        dist = *p.get(&new).unwrap() - *p.get(&current).unwrap();
+    }
+
+    return dist;
+}
+
+fn main() {
+    var pattern: HashMap<u8, i32> = HashMap.new();
+    pattern.insert('r', 0);
+    pattern.insert('o', 1);
+    pattern.insert('y', 2);
+    pattern.insert('g', 3);
+    pattern.insert('b', 4);
+    pattern.insert('v', 5);
+
+    var text = fs::read_file("input.txt").unwrap(); //CREA UN SALTO DE LÍNEA AL FINAL (DE AHÍ EL ERROR). f.read_line() (String?)!	the next line without its line break, None at the end
+    text.pop();
+
+    var total_dist = 0;
+    var current_color: u8 = 'r';
+    var contador = 0;
+
+    /*for i in text {
+        total_dist += getDistance(i, current_color, &pattern);
+
+        current_color = i;
+    }*/
+
+    var redo = text;
+
+    for i in 0..redo.len() - 1 {
+        var d1 = getDistance(*redo.get(i + 1).unwrap(), *redo.get(i).unwrap(), &pattern);
+        var d2 = getDistance(*redo.get(i).unwrap(), *redo.get(i + 1).unwrap(), &pattern);
+
+        //println("BS -> I: {}, I1: {}", *redo.get(i).unwrap(), *redo.get(i + 1).unwrap());
+        //println("D1: {}, D2: {}", d1, d2);
+
+        if d1 < d2 {
+            redo.swap(i, i + 1);
+        }
+
+        //println("AS -> I: {}, I1: {}", *redo.get(i).unwrap(), *redo.get(i + 1).unwrap());
+    }
+
+    for i in redo {
+        total_dist += getDistance(i, current_color, &pattern);
+
+        current_color = i;
+    }
+
+    print("Total Distance: {}", total_dist);
+}
